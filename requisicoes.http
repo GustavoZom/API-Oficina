@@ -1,0 +1,57 @@
+@host = http://localhost:5000
+
+### Cadastrar veículo (necessário antes de criar a ordem)
+POST {{host}}/api/veiculos
+Content-Type: application/json
+
+{
+  "placa": "ABC1D23",
+  "modelo": "Fiat Uno",
+  "ano": 2015,
+  "proprietario": "João da Silva"
+}
+
+### Listar ordens de serviço
+GET {{host}}/api/OrdensServico
+
+### Buscar ordem por Id
+GET {{host}}/api/OrdensServico/1
+
+### Criar ordem de serviço (use uma data de hoje em diante)
+POST {{host}}/api/OrdensServico
+Content-Type: application/json
+
+{
+  "descricao": "Troca de óleo e filtro",
+  "dataEntrada": "2026-12-15",
+  "valor": 250.00,
+  "status": "Aberta",
+  "veiculoId": 1
+}
+
+### Atualizar ordem de serviço
+PUT {{host}}/api/OrdensServico/1
+Content-Type: application/json
+
+{
+  "descricao": "Troca de óleo, filtro e revisão dos freios",
+  "dataEntrada": "2026-12-15",
+  "valor": 480.00,
+  "status": "Em Andamento",
+  "veiculoId": 1
+}
+
+### Excluir ordem de serviço
+DELETE {{host}}/api/OrdensServico/1
+
+### Regra de negócio: valor negativo -> 400 Bad Request
+POST {{host}}/api/OrdensServico
+Content-Type: application/json
+
+{
+  "descricao": "Teste valor inválido",
+  "dataEntrada": "2026-12-15",
+  "valor": -10,
+  "status": "Aberta",
+  "veiculoId": 1
+}

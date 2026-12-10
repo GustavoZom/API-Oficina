@@ -1,0 +1,16 @@
+@model OrdemServico
+@{ ViewData["Title"] = "Excluir ordem de serviço"; }
+
+<h2>Excluir ordem de serviço</h2>
+<div class="alert alert-warning">Tem certeza de que deseja excluir esta ordem de serviço?</div>
+<dl class="row">
+    <dt class="col-sm-2">Veículo</dt><dd class="col-sm-10">@Model.Veiculo?.Placa - @Model.Veiculo?.Modelo</dd>
+    <dt class="col-sm-2">Descrição</dt><dd class="col-sm-10">@Model.Descricao</dd>
+    <dt class="col-sm-2">Entrada</dt><dd class="col-sm-10">@Model.DataEntrada.ToString("dd/MM/yyyy")</dd>
+    <dt class="col-sm-2">Valor</dt><dd class="col-sm-10">@Model.Valor.ToString("C2")</dd>
+    <dt class="col-sm-2">Status</dt><dd class="col-sm-10">@Model.Status</dd>
+</dl>
+<form asp-controller="Ordens" asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Excluir</button>
+    <a class="btn btn-secondary" asp-controller="Ordens" asp-action="Index">Cancelar</a>
+</form>

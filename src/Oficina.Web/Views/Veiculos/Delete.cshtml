@@ -1,0 +1,15 @@
+@model Veiculo
+@{ ViewData["Title"] = "Excluir veículo"; }
+
+<h2>Excluir veículo</h2>
+<div class="alert alert-warning">Tem certeza de que deseja excluir este veículo?</div>
+<dl class="row">
+    <dt class="col-sm-2">Placa</dt><dd class="col-sm-10">@Model.Placa</dd>
+    <dt class="col-sm-2">Modelo</dt><dd class="col-sm-10">@Model.Modelo</dd>
+    <dt class="col-sm-2">Ano</dt><dd class="col-sm-10">@Model.Ano</dd>
+    <dt class="col-sm-2">Proprietário</dt><dd class="col-sm-10">@Model.Proprietario</dd>
+</dl>
+<form asp-controller="Veiculos" asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Excluir</button>
+    <a class="btn btn-secondary" asp-controller="Veiculos" asp-action="Index">Cancelar</a>
+</form>

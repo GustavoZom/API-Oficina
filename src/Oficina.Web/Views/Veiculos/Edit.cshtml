@@ -1,0 +1,9 @@
+@model VeiculoViewModel
+@{ ViewData["Title"] = "Editar veículo"; }
+
+<h2>Editar veículo</h2>
+<form asp-controller="Veiculos" asp-action="Edit" asp-route-id="@Model.Id" method="post" class="col-md-6">
+    <partial name="_Form" />
+    <button type="submit" class="btn btn-success">Salvar</button>
+    <a class="btn btn-secondary" asp-controller="Veiculos" asp-action="Index">Cancelar</a>
+</form>

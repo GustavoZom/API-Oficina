@@ -1,0 +1,25 @@
+@model VeiculoViewModel
+
+<div asp-validation-summary="All" class="text-danger"></div>
+<input type="hidden" asp-for="Id" />
+
+<div class="mb-3">
+    <label asp-for="Placa" class="form-label"></label>
+    <input asp-for="Placa" class="form-control" />
+    <span asp-validation-for="Placa" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Modelo" class="form-label"></label>
+    <input asp-for="Modelo" class="form-control" />
+    <span asp-validation-for="Modelo" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Ano" class="form-label"></label>
+    <input asp-for="Ano" class="form-control" />
+    <span asp-validation-for="Ano" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Proprietario" class="form-label"></label>
+    <input asp-for="Proprietario" class="form-control" />
+    <span asp-validation-for="Proprietario" class="text-danger"></span>
+</div>
